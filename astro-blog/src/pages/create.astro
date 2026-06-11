@@ -1,0 +1,25 @@
+---
+export const prerender = false;
+---
+
+<html>
+<head>
+  <title>Create Post</title>
+  <style>
+    body { font-family: system-ui; max-width: 800px; margin: 0 auto; padding: 20px; }
+    input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; }
+    button { background: #667eea; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Create New Post</h1>
+  <form method="POST" action="/api/create-post">
+    <input type="text" name="title" placeholder="Post Title" required />
+    <input type="text" name="slug" placeholder="URL Slug (e.g., my-first-post)" required />
+    <textarea name="content" rows="10" placeholder="Post content..." required></textarea>
+    <button type="submit">Publish Post</button>
+  </form>
+  <a href="/">← Cancel</a>
+</body>
+</html>

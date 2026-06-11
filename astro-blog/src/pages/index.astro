@@ -1,0 +1,42 @@
+---
+// Get posts from D1 database
+export const prerender = false;
+
+const db = Astro.locals.runtime.env.DB;
+const posts = await db.prepare(`
+  SELECT id, title, slug, created_at 
+  FROM posts 
+  ORDER BY created_at DESC
+`).all();
+---
+
+<html>
+<head>
+  <title>My Astro Blog</title>
+  <style>
+    body { font-family: system-ui; max-width: 800px; margin: 0 auto; padding: 20px; }
+    .post { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    h1 { color: #333; }
+    a { text-decoration: none; color: #667eea; }
+    .date { color: #666; font-size: 0.8rem; }
+    .create-btn { display: inline-block; background: #667eea; color: white; padding: 10px 20px; border-radius: 8px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <h1>📝 Blog Posts</h1>
+  <a href="/create" class="create-btn">+ Create New Post</a>
+  
+  {posts.results.length === 0 ? (
+    <p>No posts yet. Create one!</p>
+  ) : (
+    posts.results.map(post => (
+      <div class="post">
+        <a href={`/post/${post.slug}`}>
+          <h2>{post.title}</h2>
+        </a>
+        <div class="date">{new Date(post.created_at).toLocaleDateString()}</div>
+      </div>
+    ))
+  )}
+</body>
+</html>
